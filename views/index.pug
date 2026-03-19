@@ -1,0 +1,26 @@
+extends layout
+
+block content
+  h1= title
+  p Welcome to the guestbook! Leave a message below.
+  if messages && messages.length
+    h2 Messages
+    ul
+      each msg in messages
+        li
+          strong= msg.name + ':'
+          |  #{msg.message}
+          br
+          small Posted at #{msg.date}
+  else
+    p No messages yet. Be the first!
+  h2 Leave a message
+  form(action='/' method='POST')
+    div
+      label(for='name') Name:
+      input(type='text', name='name', id='name', placeholder='Your name')
+    div
+      label(for='message') Message:
+      textarea(name='message', id='message', rows='4', cols='40', placeholder='Your message here')
+    div
+      button(type='submit') Submit
